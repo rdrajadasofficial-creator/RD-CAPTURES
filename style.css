@@ -1,0 +1,164 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  }
+
+body {
+background: #080808;
+color: white;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #111;
+padding: 18px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 2px solid red;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+header h2 {
+font-size: 22px;
+}
+
+span {
+color: #ff2020;
+}
+
+nav {
+display: flex;
+gap: 18px;
+}
+
+nav a {
+color: white;
+text-decoration: none;
+font-size: 14px;
+}
+
+nav a:hover {
+color: red;
+}
+
+#menuBtn {
+display: none;
+background: red;
+color: white;
+border: none;
+padding: 8px 12px;
+font-size: 20px;
+}
+
+.hero {
+min-height: 85vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 30px 15px;
+background: radial-gradient(circle, #351010, #080808 70%);
+}
+
+.tag {
+color: #ff3333;
+letter-spacing: 5px;
+}
+
+.hero h1 {
+font-size: 43px;
+margin: 15px 0;
+}
+
+.hero h3 {
+font-size: 19px;
+margin-bottom: 12px;
+}
+
+.hero p {
+color: #ccc;
+}
+
+.buttons {
+margin-top: 30px;
+display: flex;
+gap: 15px;
+}
+
+.btn {
+display: inline-block;
+background: #e60000;
+color: white;
+padding: 13px 22px;
+border-radius: 6px;
+text-decoration: none;
+font-weight: bold;
+margin-top: 15px;
+}
+
+.btn:hover {
+background: white;
+color: red;
+}
+
+section:not(.hero) {
+padding: 65px 20px;
+text-align: center;
+}
+
+section h2 {
+font-size: 27px;
+margin-bottom: 22px;
+}
+
+section p {
+color: #bbb;
+line-height: 1.8;
+}
+
+footer {
+background: #111;
+border-top: 2px solid red;
+text-align: center;
+padding: 30px 10px;
+color: #aaa;
+line-height: 2;
+}
+
+footer h3 {
+color: white;
+}
+
+@media (max-width: 600px) {
+
+#menuBtn {
+    display: block;
+}
+
+nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: #151515;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+nav.active {
+    display: flex;
+}
+
+.hero h1 {
+    font-size: 35px;
+}
+
+}

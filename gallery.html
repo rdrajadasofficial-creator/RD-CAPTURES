@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Art Gallery | RD Captures</title>
+
+<meta name="description" content="Explore the photography collection of RD Captures.">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GALLERY PAGE */
+
+.rdg-page {
+    background: #080808;
+    color: #f5f5f5;
+    min-height: 100vh;
+    font-family: "DM Sans", sans-serif;
+}
+
+.rdg-page * {
+    box-sizing: border-box;
+}
+
+.rdg-hero {
+    padding: 48px 5vw 40px;
+}
+
+.rdg-eyebrow {
+    color: #b31322;
+    letter-spacing: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.rdg-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(48px, 9vw, 105px);
+    line-height: 0.98;
+    margin: 0 0 22px;
+    letter-spacing: -2px;
+}
+
+.rdg-title span {
+    color: #b31322;
+}
+
+.rdg-tagline {
+    font-size: clamp(16px, 2.6vw, 25px);
+    letter-spacing: 1.5px;
+    color: #d5d5d5;
+    margin-bottom: 12px;
+}
+
+.rdg-desc {
+    color: #888;
+    font-size: 15px;
+}
+
+.rdg-section {
+    padding: 0 5vw 42px;
+}
+
+.rdg-heading {
+    margin-bottom: 25px;
+}
+
+.rdg-heading h2 {
+    font-size: clamp(24px, 4vw, 36px);
+    margin-bottom: 8px;
+}
+
+.rdg-heading p {
+    color: #aaa;
+    font-size: 17px;
+}
+
+.rdg-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.rdg-card {
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    min-height: 225px;
+    border: 1px solid #282828;
+    background: linear-gradient(145deg, #171717, #0b0b0b);
+    padding: 24px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: 0.25s;
+}
+
+.rdg-card:hover {
+    transform: translateY(-3px);
+    border-color: #7f111d;
+}
+
+.rdg-number {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #bdbdbd;
+    margin-bottom: 25px;
+}
+
+.rdg-card h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.rdg-card p {
+    color: #aaa;
+    margin: 0;
+}
+
+.rdg-arrow {
+    position: absolute;
+    right: 22px;
+    top: 20px;
+    font-size: 22px;
+}
+
+.rdg-backhome {
+    display: inline-block;
+    margin: 0 5vw 30px;
+    background: #b31322;
+    padding: 17px 25px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rdg-footer {
+    padding: 0 5vw 36px;
+    color: #999;
+}
+
+.rdg-footer strong {
+    font-size: 22px;
+    color: #eee;
+}
+
+/* OPEN COLLECTION */
+
+.rdg-inner {
+    display: none;
+    padding: 0 5vw 60px;
+}
+
+.rdg-inner.rdg-open {
+    display: block;
+}
+
+.rdg-collections.rdg-hidden {
+    display: none;
+}
+
+.rdg-innerbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 15px 0 24px;
+}
+
+.rdg-innerbar h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin: 0;
+}
+
+.rdg-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.rdg-btn {
+    border: 1px solid #444;
+    background: #151515;
+    color: white;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.rdg-btn-red {
+    background: #b31322;
+    border-color: #b31322;
+}
+
+.rdg-note {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* PHOTOS GRID */
+
+.rdg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.rdg-media {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: #151515;
+    border: 1px solid #292929;
+    overflow: hidden;
+}
+
+.rdg-media img,
+.rdg-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.rdg-empty {
+    border: 1px dashed #3a3a3a;
+    color: #888;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    grid-column: 1/-1;
+}
+
+/* FULL IMAGE VIEW */
+
+.rdg-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0,0,0,.95);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.rdg-lightbox.rdg-show {
+    display: flex;
+}
+
+.rdg-lightbox img,
+.rdg-lightbox video {
+    max-width: 95vw;
+    max-height: 88vh;
+}
+
+.rdg-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    background: #222;
+    border: 1px solid #555;
+    padding: 10px 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+    .rdg-hero {
+        padding-top: 30px;
+        padding-bottom: 32px;
+    }
+
+    .rdg-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .rdg-card {
+        min-height: 175px;
+        padding: 20px;
+    }
+
+    .rdg-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rdg-eyebrow {
+        letter-spacing: 4px;
+    }
+
+}
+
+@media(max-width:390px) {
+
+    .rdg-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="rdg-page">
+
+<!-- HEADER -->
+
+<header>
+
+    <h2>RD <span>CAPTURES</span></h2>
+
+    <button id="menuBtn">☰</button>
+
+    <nav id="navMenu">
+
+        <a href="index.html">Home</a>
+
+        <a href="index.html#about">About</a>
+
+        <a href="gallery.html">Art Gallery</a>
+
+        <a href="index.html#stb-maps">
+            STB Festival Maps
+        </a>
+
+        <a href="index.html#contact">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- MAIN COLLECTION PAGE -->
+
+<main>
+
+<div class="rdg-collections" id="rdgCollections">
+
+    <section class="rdg-hero">
+
+        <p class="rdg-eyebrow">
+            RD CAPTURES PRESENTS
+        </p>
+
+        <h1 class="rdg-title">
+            ART <span>GALLERY</span>
+        </h1>
+
+        <p class="rdg-tagline">
+            Capturing Moments, Creating Memories
+        </p>
+
+        <p class="rdg-desc">
+            Explore Our Photography Collection
+        </p>
+
+    </section>
+
+
+    <!-- COLLECTIONS -->
+
+    <section class="rdg-section">
+
+        <div class="rdg-heading">
+
+            <h2>OUR COLLECTIONS</h2>
+
+            <p>Every Frame Tells a Story</p>
+
+        </div>
+
+        <div class="rdg-cards" id="rdgCardList"></div>
+
+    </section>
+
+
+    <a class="rdg-backhome" href="index.html">
+        ← BACK TO HOME
+    </a>
+
+
+    <footer class="rdg-footer">
+
+        <strong>RD CAPTURES</strong>
+
+        <br>
+
+        Photography · Videography · Santipur
+
+    </footer>
+
+</div>
+
+
+<!-- COLLECTION OPEN PAGE -->
+
+<section class="rdg-inner" id="rdgInner">
+
+    <div class="rdg-eyebrow">
+        RD CAPTURES · COLLECTION
+    </div>
+
+    <div class="rdg-innerbar">
+
+        <h2 id="rdgCollectionTitle">
+            Collection
+        </h2>
+
+        <div class="rdg-actions">
+
+            <button class="rdg-btn" id="rdgBack">
+                ← Collections
+            </button>
+
+            <label class="rdg-btn rdg-btn-red" for="rdgUpload">
+                ＋ Add Photos / Videos
+            </label>
+
+            <input
+                id="rdgUpload"
+                type="file"
+                accept="image/*,video/*"
+                multiple
+                hidden
+            >
+
+        </div>
+
+    </div>
+
+
+    <p class="rdg-note">
+        Choose photos or videos from your phone to add to this collection.
+    </p>
+
+
+    <div class="rdg-grid" id="rdgMediaGrid"></div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<!-- IMAGE VIEWER -->
+
+<div class="rdg-lightbox" id="rdgLightbox">
+
+    <button class="rdg-close" id="rdgClose">
+        ×
+    </button>
+
+    <div id="rdgLightboxContent"></div>
+
+</div>
+
+
+<script>
+
+/* COLLECTION DATA */
+
+const collections = [
+
+    {
+        id: "rash",
+        name: "Santipur Rash Utsav",
+        desc: "Festival Photography"
+    },
+
+    {
+        id: "durga",
+        name: "Durga Puja",
+        desc: "Divine Moments"
+    },
+
+    {
+        id: "kali",
+        name: "Kali Puja",
+        desc: "Devotion & Celebration"
+    },
+
+    {
+        id: "jagaddhatri",
+        name: "Jagaddhatri Puja",
+        desc: "Tradition & Beauty"
+    },
+
+    {
+        id: "special",
+        name: "Special Photography",
+        desc: "Unforgettable Moments"
+    },
+
+    {
+        id: "video",
+        name: "Video Gallery",
+        desc: "Cinematic Memories"
+    }
+
+];
+
+
+/* ELEMENTS */
+
+const cards = document.getElementById("rdgCardList");
+
+const collectionPage =
+document.getElementById("rdgCollections");
+
+const inner =
+document.getElementById("rdgInner");
+
+const title =
+document.getElementById("rdgCollectionTitle");
+
+const mediaGrid =
+document.getElementById("rdgMediaGrid");
+
+const upload =
+document.getElementById("rdgUpload");
+
+let activeCollection = null;
+
+
+/* CREATE COLLECTION CARDS */
+
+collections.forEach((collection, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "rdg-card";
+
+    button.type = "button";
+
+    button.innerHTML = `
+
+        <span class="rdg-number">
+            0${index + 1}
+        </span>
+
+        <h3>${collection.name}</h3>
+
+        <p>${collection.desc}</p>
+
+        <span class="rdg-arrow">↗</span>
+
+    `;
+
+    button.addEventListener("click", () => {
+
+        openCollection(collection);
+
+    });
+
+    cards.appendChild(button);
+
+});
+
+
+/* DATABASE */
+
+const DB_NAME = "RDCapturesGalleryDB";
+
+const DB_VERSION = 1;
+
+const STORE_NAME = "media";
+
+
+function openDatabase() {
+
+    return new Promise((resolve, reject) => {
+
+        const request =
+        indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = function() {
+
+            const db = request.result;
+
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+
+                db.createObjectStore(
+                    STORE_NAME,
+                    {
+                        keyPath: "key",
+                        autoIncrement: true
+                    }
+                );
+
+            }
+
+        };
+
+        request.onsuccess = function() {
+
+            resolve(request.result);
+
+        };
+
+        request.onerror = function() {
+
+            reject(request.error);
+
+        };
+
+    });
+
+}
+
+
+/* GET COLLECTION MEDIA */
+
+async function getMedia(collectionId) {
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+
+        const transaction =
+        db.transaction(STORE_NAME, "readonly");
+
+        const request =
+        transaction
+        .objectStore(STORE_NAME)
+        .getAll();
+
+        request.onsuccess = function() {
+
+            const result = request.result.filter(
+                item => item.collection === collectionId
+            );
+
+            resolve(result);
+
+        };
+
+        request.onerror = function() {
+
+            reject(request.error);
+
+        };
+
+    });
+
+}
+
+
+/* SAVE MEDIA */
+
+async function saveMedia(collectionId, files) {
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+
+        const transaction =
+        db.transaction(STORE_NAME, "readwrite");
+
+        const store =
+        transaction.objectStore(STORE_NAME);
+
+        files.forEach(file => {
+
+            store.add({
+
+                collection: collectionId,
+
+                name: file.name,
+
+                type: file.type,
+
+                blob: file,
+
+                created: Date.now()
+
+            });
+
+        });
+
+        transaction.oncomplete = resolve;
+
+        transaction.onerror = function() {
+
+            reject(transaction.error);
+
+        };
+
+    });
+
+}
+
+
+/* DELETE MEDIA */
+
+async function deleteMedia(key) {
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+
+        const transaction =
+        db.transaction(STORE_NAME, "readwrite");
+
+        transaction
+        .objectStore(STORE_NAME)
+        .delete(key);
+
+        transaction.oncomplete = resolve;
+
+        transaction.onerror = function() {
+
+            reject(transaction.error);
+
+        };
+
+    });
+
+}
+
+
+/* OPEN COLLECTION */
+
+async function openCollection(collection) {
+
+    activeCollection = collection;
+
+    title.textContent = collection.name;
+
+    collectionPage.classList.add("rdg-hidden");
+
+    inner.classList.add("rdg-open");
+
+    await renderMedia();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* SHOW MEDIA */
+
+async function renderMedia() {
+
+    mediaGrid.innerHTML = "";
+
+    const items =
+    await getMedia(activeCollection.id);
+
+
+    if (items.length === 0) {
+
+        mediaGrid.innerHTML = `
+
+            <div class="rdg-empty">
+
+                No photos or videos added yet.
+
+                <br><br>
+
+                Tap “Add Photos / Videos”
+                to select media from your phone.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    items.forEach(item => {
+
+        const box =
+        document.createElement("div");
+
+        box.className = "rdg-media";
+
+
+        const mediaElement =
+        document.createElement(
+            item.type.startsWith("video/")
+            ? "video"
+            : "img"
+        );
+
+
+        const mediaURL =
+        URL.createObjectURL(item.blob);
+
+
+        mediaElement.src = mediaURL;
+
+
+        if (mediaElement.tagName === "VIDEO") {
+
+            mediaElement.controls = true;
+
+            mediaElement.playsInline = true;
+
+        }
+
+
+        box.appendChild(mediaElement);
+
+
+        /* CLICK TO VIEW LARGE */
+
+        box.addEventListener("click", function(event) {
+
+            if (event.target.tagName === "VIDEO") {
+                return;
+            }
+
+            openViewer(item);
+
+        });
+
+
+        /* DELETE BUTTON */
+
+        const deleteButton =
+        document.createElement("button");
+
+        deleteButton.textContent = "×";
+
+        deleteButton.title = "Delete media";
+
+        deleteButton.style.cssText = `
+
+            position:absolute;
+
+            top:8px;
+
+            right:8px;
+
+            background:#b31322;
+
+            color:white;
+
+            border:none;
+
+            padding:7px 11px;
+
+            cursor:pointer;
+
+            z-index:5;
+
+        `;
+
+
+        deleteButton.addEventListener("click", async function(event) {
+
+            event.stopPropagation();
+
+            const confirmDelete =
+            confirm("Delete this photo or video?");
+
+            if (confirmDelete) {
+
+                await deleteMedia(item.key);
+
+                renderMedia();
+
+            }
+
+        });
+
+
+        box.appendChild(deleteButton);
+
+        mediaGrid.appendChild(box);
+
+    });
+
+}
+
+
+/* LARGE VIEW */
+
+function openViewer(item) {
+
+    const content =
+    document.getElementById("rdgLightboxContent");
+
+    content.innerHTML = "";
+
+
+    const element =
+    document.createElement(
+        item.type.startsWith("video/")
+        ? "video"
+        : "img"
+    );
+
+
+    element.src =
+    URL.createObjectURL(item.blob);
+
+
+    if (element.tagName === "VIDEO") {
+
+        element.controls = true;
+
+        element.autoplay = true;
+
+    }
+
+
+    content.appendChild(element);
+
+
+    document
+    .getElementById("rdgLightbox")
+    .classList.add("rdg-show");
+
+}
+
+
+/* BACK TO COLLECTIONS */
+
+document
+.getElementById("rdgBack")
+.addEventListener("click", function() {
+
+    inner.classList.remove("rdg-open");
+
+    collectionPage.classList.remove("rdg-hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* UPLOAD MEDIA */
+
+upload.addEventListener("change", async function() {
+
+    if (!activeCollection || !upload.files.length) {
+        return;
+    }
+
+
+    const files = [...upload.files];
+
+
+    try {
+
+        await saveMedia(
+            activeCollection.id,
+            files
+        );
+
+        await renderMedia();
+
+    }
+
+    catch(error) {
+
+        alert(
+            "Could not save media. Try selecting fewer files."
+        );
+
+    }
+
+
+    upload.value = "";
+
+});
+
+
+/* CLOSE VIEWER */
+
+document
+.getElementById("rdgClose")
+.addEventListener("click", function() {
+
+    document
+    .getElementById("rdgLightbox")
+    .classList.remove("rdg-show");
+
+});
+
+
+document
+.getElementById("rdgLightbox")
+.addEventListener("click", function(event) {
+
+    if (event.target.id === "rdgLightbox") {
+
+        event.currentTarget.classList.remove("rdg-show");
+
+    }
+
+});
+
+
+/* MOBILE NAVIGATION */
+
+const menuButton =
+document.getElementById("menuBtn");
+
+const navMenu =
+document.getElementById("navMenu");
+
+
+if (menuButton && navMenu) {
+
+    menuButton.addEventListener("click", function() {
+
+        navMenu.classList.toggle("active");
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
